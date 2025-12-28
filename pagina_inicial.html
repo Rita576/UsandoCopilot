@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página Inicial</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display:flex; align-items:center; justify-content:center; height:100vh;
+      background-image: url('2150960842.jpg');
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+    }
+    /* overlay para melhorar legibilidade sobre a imagem */
+    .card { background: rgba(255,255,255,0.92); padding:24px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12); width:320px; }
+    input { width:100%; padding:10px; margin:8px 0; box-sizing:border-box; }
+    button { width:100%; padding:10px; background:#2b8cff; color:#fff; border:none; border-radius:4px; cursor:pointer; }
+    .error { color:#b00020; margin-top:8px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Entrar</h2>
+    <label for="user-name">Usuário</label>
+    <input id="user-name" name="user-name" placeholder="Digite seu usuário" value="Rita" />
+
+    <label for="password">Senha</label>
+    <input id="password" name="password" type="password" placeholder="Digite sua senha" value="12345" />
+
+    <button id="login-button">Entrar</button>
+
+    <div class="error" data-test="error" id="error-msg">Usuário ou senha incorretos.</div>
+  </div>
+
+  <script>
+    document.getElementById('login-button').addEventListener('click', function () {
+      const user = document.getElementById('user-name').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const err = document.getElementById('error-msg');
+      if (!user && !pass) {
+        err.textContent = 'Username is required';
+        err.style.display = 'block';
+        return;
+      }
+      // Aceita tanto o usuário de demonstração quanto Rita/12345
+      if ((user === 'standard_user' && pass === 'secret_sauce') || (user === 'Rita' && pass === '12345')) {
+        // Simula redirecionamento
+        window.location.href = 'inventory.html';
+        return;
+      }
+      err.textContent = 'Username and password do not match any user in this service.';
+      err.style.display = 'block';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Casos de Teste para Login de uma Página Simples
+
+## Caso de Teste 1: Login Bem-Sucedido
+- **Pré-condições:** Página de login acessível.
+- **Passos:**
+  1. Acessar a página de login.
+  2. Inserir um email válido no campo de email.
+  3. Inserir uma senha válida no campo de senha.
+  4. Clicar no botão de login.
+- **Resultado Esperado:** Usuário é logado e redirecionado para a página principal.
+
+## Caso de Teste 2: Login com Email Inválido
+- **Pré-condições:** Página de login acessível.
+- **Passos:**
+  1. Acessar a página de login.
+  2. Inserir um email inválido (ex: formato incorreto).
+  3. Inserir uma senha válida.
+  4. Clicar no botão de login.
+- **Resultado Esperado:** Mensagem de erro indicando email inválido, login não realizado.
+
+## Caso de Teste 3: Login com Senha Incorreta
+- **Pré-condições:** Página de login acessível.
+- **Passos:**
+  1. Acessar a página de login.
+  2. Inserir um email válido.
+  3. Inserir uma senha incorreta.
+  4. Clicar no botão de login.
+- **Resultado Esperado:** Mensagem de erro indicando credenciais incorretas, login não realizado.
+
+## Caso de Teste 4: Login com Campos Vazios
+- **Pré-condições:** Página de login acessível.
+- **Passos:**
+  1. Acessar a página de login.
+  2. Deixar os campos de email e senha vazios.
+  3. Clicar no botão de login.
+- **Resultado Esperado:** Mensagens de erro solicitando preenchimento dos campos, login não realizado.
+
